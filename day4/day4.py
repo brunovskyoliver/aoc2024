@@ -6,29 +6,39 @@ with open(filename) as file:
 
 sum = 0
 
- 
+
 
 def smallones(l):
+    """Get diagonals going from top-left to bottom-right"""
     diagonals = []
-    for col in range(len(l[0])):
+    # Top-left to bottom-right
+    for i in range(-len(l)+1, len(l[0])):
         diagonal = []
-        x, y = 0, col
-        while x < len(l) and y >= 0:
+        x = max(0, -i)
+        y = max(0, i + x)
+        while x < len(l) and y < len(l[0]):
             diagonal.append(l[x][y])
             x += 1
-            y -= 1
+            y += 1
         diagonals.append("".join(diagonal))
-    for row in range(1, len(l)):
+    return diagonals
+
+def bigones(l):
+    """Get diagonals going from bottom-left to top-right"""
+    diagonals = []
+    # Bottom-left to top-right
+    for i in range(len(l)+len(l[0])):
         diagonal = []
-        x, y = row, len(l[0]) - 1
-        while x < len(l) and y >= 0:
+        x = max(0, i - (len(l[0]) - 1))
+        y = max(0, i - x)
+        while x < len(l) and y < len(l[0]):
             diagonal.append(l[x][y])
             x += 1
             y -= 1
         diagonals.append("".join(diagonal))
     return diagonals
 
-diagonals = bigones(lines) + smallones(lines)
+diagonals = smallones(lines) + bigones(lines)
 
 vertical = []
 for i in range(len(lines[0])):

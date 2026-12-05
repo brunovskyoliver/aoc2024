@@ -8,7 +8,7 @@ with open(filename) as file:
 for i in range(len(lines)):
     l1.append(lines[i][0])
     l2.append(lines[i][-1])
-
+#test
 sum = 0
 
 l1.sort()
